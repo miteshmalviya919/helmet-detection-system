@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Violation Records | Helmet Detection</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #172033; }
+    header { background: #111827; color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; gap: 16px; }
+    header a { color: #d1fae5; text-decoration: none; font-weight: 700; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dce5f2; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 28px rgba(31, 41, 55, .07); }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #e8eef7; text-align: left; vertical-align: top; }
+    th { background: #eef4fb; }
+    .empty { background: #fff; border: 1px solid #dce5f2; border-radius: 8px; padding: 22px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Violation Records</strong>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  </header>
+
+  <main>
+    <h1>License Plate Violations</h1>
+    {% if records %}
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Plate Number</th>
+            <th>Violation Time</th>
+            <th>Source</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in records %}
+            <tr>
+              <td>{{ record.id }}</td>
+              <td>{{ record.plate }}</td>
+              <td>{{ record.timestamp }}</td>
+              <td>{{ record.source }}</td>
+              <td>{{ "%.2f"|format(record.confidence or 0) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">No violation records found yet.</div>
+    {% endif %}
+  </main>
+</body>
+</html>

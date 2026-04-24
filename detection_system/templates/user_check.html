@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Plate | Helmet Detection</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #172033; }
+    main { max-width: 760px; margin: 0 auto; padding: 28px; }
+    .panel { background: #fff; border: 1px solid #dce5f2; border-radius: 8px; padding: 22px; box-shadow: 0 10px 28px rgba(31, 41, 55, .07); }
+    form { display: flex; gap: 10px; flex-wrap: wrap; }
+    input { flex: 1 1 260px; border: 1px solid #c9d4e5; border-radius: 6px; padding: 12px; font-size: 16px; text-transform: uppercase; }
+    button, a { border: 0; border-radius: 6px; background: #0f766e; color: #fff; padding: 12px 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+    th, td { padding: 10px; border-bottom: 1px solid #e8eef7; text-align: left; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Check Violation</h1>
+      <form method="post">
+        <input name="plate" value="{{ plate }}" placeholder="License plate number" required>
+        <button type="submit">Check</button>
+        <a href="{{ url_for('login') }}">Admin login</a>
+      </form>
+
+      {% if result is not none %}
+        {% if result %}
+          <table>
+            <thead><tr><th>Plate</th><th>Time</th><th>Source</th></tr></thead>
+            <tbody>
+              {% for record in result %}
+                <tr><td>{{ record.plate }}</td><td>{{ record.timestamp }}</td><td>{{ record.source }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p>No violation found for {{ plate }}.</p>
+        {% endif %}
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
